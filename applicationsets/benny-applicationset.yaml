@@ -24,7 +24,7 @@ spec:
         path: charts/benny-app
         helm:
           valueFiles:
-            - '../../{{ .path.path }}/values.yaml'
+            - '../../{{ .path.path }}/benny-app.yaml'
       destination:
         server: https://kubernetes.default.svc
         namespace: 'benny-{{ .path.basename }}'

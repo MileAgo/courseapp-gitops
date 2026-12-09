@@ -9,16 +9,16 @@ GitOps repository for my [courseapp](https://github.com/MileAgo/courseapp) proje
 ├── charts/
 │   └── benny-app/              # Helm chart (templates + default values)
 ├── benny-app/
-│   ├── dev/values.yaml         # dev overrides
-│   ├── qa/values.yaml          # qa overrides
-│   └── prd/values.yaml         # prd overrides
+│   ├── dev/benny-app.yaml         # dev overrides
+│   ├── qa/benny-app.yaml          # qa overrides
+│   └── prd/benny-app.yaml         # prd overrides
 └── applicationsets/
     └── benny-applicationset.yaml
 ```
 
 ## Environments
 
-Each environment has its own `values.yaml` on top of the chart defaults:
+Each environment has its own `benny-app.yaml` on top of the chart defaults:
 
 | | dev | qa | prd |
 |---|---|---|---|
@@ -32,19 +32,19 @@ The image tag (`image.tag`) is also set per environment.
 
 ## ApplicationSet
 
-`applicationsets/benny-applicationset.yaml` uses a Git directory generator on `benny-app/*`. It finds the three environment folders and creates one Argo CD Application for each (`benny-dev`, `benny-qa`, `benny-prd`). Every Application deploys the chart from `charts/benny-app` with that environment's `values.yaml`, into its own namespace. Automated sync is on (`prune` and `selfHeal`), and namespaces are created automatically.
+`applicationsets/benny-applicationset.yaml` uses a Git directory generator on `benny-app/*`. It finds the three environment folders and creates one Argo CD Application for each (`benny-dev`, `benny-qa`, `benny-prd`). Every Application deploys the chart from `charts/benny-app` with that environment's `benny-app.yaml`, into its own namespace. Automated sync is on (`prune` and `selfHeal`), and namespaces are created automatically.
 
-Adding a new environment only needs a new folder with a `values.yaml` under `benny-app/`.
+Adding a new environment only needs a new folder with a `benny-app.yaml` under `benny-app/`.
 
 ## How the pipeline updates it
 
 After the Jenkins pipeline in the courseapp repo builds and pushes a new image, its `Update GitOps` stage:
 
 1. clones this repo,
-2. sets `image.tag` in `benny-app/dev/values.yaml` to the build number,
+2. sets `image.tag` in `benny-app/dev/benny-app.yaml` to the build number,
 3. commits and pushes to `main`.
 
-Argo CD sees the commit and rolls out the new version to **dev**. Promoting to qa or prd is done by changing `image.tag` in that environment's `values.yaml` (a commit or PR), so every release is tracked in git and can be rolled back by reverting the commit.
+Argo CD sees the commit and rolls out the new version to **dev**. Promoting to qa or prd is done by changing `image.tag` in that environment's `benny-app.yaml` (a commit or PR), so every release is tracked in git and can be rolled back by reverting the commit.
 
 ## Setup
 
@@ -82,5 +82,5 @@ The service name is `<application name>-benny-app`, so for dev it is `benny-dev-
 Render an environment locally without a cluster:
 
 ```bash
-helm template benny-dev charts/benny-app -f benny-app/dev/values.yaml
+helm template benny-dev charts/benny-app -f benny-app/dev/benny-app.yaml
 ```
