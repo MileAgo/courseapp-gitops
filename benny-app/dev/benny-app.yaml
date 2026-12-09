@@ -1,6 +1,7 @@
 replicaCount: 1
 
 image:
+  repository: mileag0/mydevopsproject
   tag: 14
 
 service:

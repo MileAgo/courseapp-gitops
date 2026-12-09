@@ -41,7 +41,7 @@ Adding a new environment only needs a new folder with a `benny-app.yaml` under `
 After the Jenkins pipeline in the courseapp repo builds and pushes a new image, its `Update GitOps` stage:
 
 1. clones this repo,
-2. sets `image.tag` in `benny-app/dev/benny-app.yaml` to the build number,
+2. sets `image.repository` to `mileag0/<APP_NAME>` and `image.tag` to the build number in `benny-app/dev/<APP_NAME>.yaml` (default app: `benny-app`),
 3. commits and pushes to `main`.
 
 Argo CD sees the commit and rolls out the new version to **dev**. Promoting to qa or prd is done by changing `image.tag` in that environment's `benny-app.yaml` (a commit or PR), so every release is tracked in git and can be rolled back by reverting the commit.
