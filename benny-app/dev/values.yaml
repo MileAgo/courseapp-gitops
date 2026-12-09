@@ -1,7 +1,7 @@
 replicaCount: 1
 
 image:
-  tag: 10
+  tag: 14
 
 service:
   type: ClusterIP
