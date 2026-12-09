@@ -12,7 +12,7 @@ spec:
         repoURL: https://github.com/MileAgo/courseapp-gitops.git
         revision: main
         directories:
-          - path: benny-app/*   # dev / qa / prd
+          - path: "benny-app/dev/*.yaml"   # dev / qa / prd
   template:
     metadata:
       name: 'benny-{{ .path.basename }}'
